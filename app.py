@@ -1,6 +1,7 @@
 """Responsive, local-first operations console for simulated drone patrols."""
 from __future__ import annotations
 
+import base64
 import csv
 import html
 import io
@@ -24,6 +25,10 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
+
+DRONE_LOGO_DATA = base64.b64encode(
+    (config.PROJECT_ROOT / "assets" / "drone-logo.png").read_bytes()
+).decode("ascii")
 
 _STYLE = """
 <style>
@@ -57,6 +62,8 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
 .topline > div:first-child { flex:1 1 auto;min-width:0; }
 .topline .eyebrow { white-space:nowrap; }
 .topline .sim-badge { flex:0 0 auto; }
+.header-right { display:flex;align-items:center;gap:12px;flex:0 0 auto; }
+.drone-logo { display:block;width:68px;height:54px;object-fit:contain; }
 .page-title { font-size:1.8rem;font-weight:800;letter-spacing:-.045em;line-height:1.12;color:#26344a; }
 .page-sub { color:var(--sd-muted);font-size:.88rem;margin-top:5px; }
 .sim-badge { border:1px solid #cce5e2;background:var(--sd-teal-dim);
@@ -136,6 +143,17 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
 div[data-testid="stTextInput"] input, div[data-testid="stSelectbox"] [data-baseweb="select"],
 div[data-testid="stDateInput"] input, div[data-testid="stTimeInput"] input {
   border-radius:9px;background:#fff;border-color:#dce3ed;color:var(--sd-text); }
+div[data-testid="stForm"] label,
+div[data-testid="stForm"] label p,
+div[data-testid="stForm"] [data-testid="stWidgetLabel"] p {
+  color:#344258!important;font-weight:600; }
+div[data-testid="stForm"] input:not([type="hidden"]) {
+  color:#273449!important;-webkit-text-fill-color:#273449; }
+div[data-testid="stForm"] input[type="text"]::placeholder {
+  color:#6b788d!important;-webkit-text-fill-color:#6b788d;opacity:1; }
+div[data-testid="stForm"] [role="combobox"],
+div[data-testid="stForm"] [role="spinbutton"] { color:#273449!important; }
+div[data-testid="stForm"] [data-baseweb="select"] * { color:#273449!important; }
 div[data-testid="stExpander"] { border-color:var(--sd-border);border-radius:10px;background:#fff; }
 div[data-testid="stAlert"] { border-radius:11px; }
 div[data-testid="stVerticalBlockBorderWrapper"] {
@@ -155,10 +173,16 @@ section[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p 
   color:#286e70!important;font-weight:700;
 }
 hr { border-color:var(--sd-border); }
+@media (max-width: 1200px) and (min-width: 851px) {
+  .topline { align-items:flex-start;flex-direction:column; }
+  .header-right { align-self:flex-end; }
+}
 @media (max-width: 850px) {
   .block-container { padding:1rem 1rem 2rem; }
   .zone-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }
   .topline { align-items:flex-start;flex-direction:column; }
+  .header-right { align-self:flex-end; }
+  .drone-logo { width:56px;height:44px; }
   .sim-badge { white-space:normal; }
 }
 </style>
@@ -262,7 +286,10 @@ def _page_header(title: str, subtitle: str) -> None:
           <div><div class="eyebrow">PROPERTY OPERATIONS</div>
           <div class="page-title">{_safe(title)}</div>
           <div class="page-sub">{_safe(subtitle)}</div></div>
-          <div class="sim-badge">● &nbsp; SIMULATED FEED &nbsp;·&nbsp; {config.SIMULATION_DATE}</div>
+          <div class="header-right">
+            <div class="sim-badge">● &nbsp; SIMULATED FEED &nbsp;·&nbsp; {config.SIMULATION_DATE}</div>
+            <img class="drone-logo" src="data:image/png;base64,{DRONE_LOGO_DATA}" alt="Drone logo">
+          </div>
         </div>""",
         unsafe_allow_html=True,
     )
