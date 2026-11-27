@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+data/security.db
+data/sample_frames.json
+data/sample_telemetry.csv
