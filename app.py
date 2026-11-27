@@ -204,6 +204,12 @@ div[class*="st-key-card-"] {
   border:2px solid #b6c3d3!important;border-radius:14px!important;
   background:#fff!important;box-shadow:0 2px 9px rgba(48,64,92,.06);padding:14px!important;
 }
+div.st-key-card-recent-activity,
+div.st-key-card-latest-telemetry,
+div.st-key-card-monitored-zones {
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;padding:0!important;
+}
 [data-testid="column"] { min-width:0; }
 [data-testid="stHorizontalBlock"] { align-items:stretch;gap:1rem; }
 section[data-testid="stSidebar"] [role="radiogroup"] label {
