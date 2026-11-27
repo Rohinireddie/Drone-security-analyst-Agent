@@ -34,7 +34,7 @@ _STYLE = """
 <style>
 :root {
   --sd-bg: #f4f6fb; --sd-panel: #ffffff; --sd-panel-2: #f7f8fc;
-  --sd-border: #c7d2e0; --sd-text: #273449; --sd-muted: #748198;
+  --sd-border: #b8c5d5; --sd-text: #26354a; --sd-muted: #59687d;
   --sd-teal: #398f91; --sd-teal-dim: #e4f3f1;
   --sd-red: #bd6872; --sd-amber: #a97936; --sd-green: #4b8a6c;
 }
@@ -58,13 +58,13 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
 .eyebrow { color:#276d70;text-transform:uppercase;letter-spacing:.08em;
   font:700 .7rem 'DM Mono',monospace; }
 .topline { display:flex;justify-content:space-between;align-items:center;gap:18px;
-  border-bottom:1.5px solid var(--sd-border);padding:3px 0 20px;margin-bottom:22px; }
+  border-bottom:2px solid var(--sd-border);padding:3px 0 20px;margin-bottom:22px; }
 .topline > div:first-child { flex:1 1 auto;min-width:0; }
 .topline .eyebrow { white-space:nowrap; }
 .topline .sim-badge { flex:0 0 auto; }
 .header-right { display:flex;align-items:center;gap:12px;flex:0 0 auto; }
 .drone-logo { display:block;width:68px;height:54px;object-fit:contain; }
-.page-title { font-size:1.8rem;font-weight:800;letter-spacing:-.045em;line-height:1.12;color:#26344a; }
+.page-title { font-size:1.8rem;font-weight:800;letter-spacing:-.045em;line-height:1.12;color:#202e42; }
 .page-sub { color:var(--sd-muted);font-size:.88rem;margin-top:5px; }
 .sim-badge { border:1px solid #cce5e2;background:var(--sd-teal-dim);
   color:var(--sd-teal);border-radius:999px;padding:8px 12px;
@@ -86,13 +86,13 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
 .metric-value { font:600 1.9rem 'Cascadia Code',Consolas,monospace;color:var(--sd-text);margin-top:13px;
   letter-spacing:-.06em; }
 .metric-detail { color:var(--sd-muted);font-size:.76rem;margin-top:2px; }
-.panel { background:var(--sd-panel);border:1px solid var(--sd-border);border-radius:15px;
+.panel { background:var(--sd-panel);border:2px solid var(--sd-border);border-radius:15px;
   padding:18px 19px;margin-bottom:15px; }
 .panel-head { display:flex;justify-content:space-between;align-items:center;gap:10px;
   margin-bottom:13px; }
 .panel-title { font-weight:700;font-size:.96rem; }
 .panel-hint { color:var(--sd-muted);font-size:.75rem; }
-.event-row { padding:13px 14px;border:2px solid #c7d2e0;border-radius:11px;
+.event-row { padding:13px 14px;border:2px solid #b6c3d3;border-radius:11px;
   margin:9px 0;background:#fbfcfe;box-shadow:0 2px 6px rgba(48,64,92,.035); }
 .event-meta { display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:.76rem; }
 .mono { font-family:'Cascadia Code',Consolas,monospace; }
@@ -113,7 +113,7 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
 .zone-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   grid-auto-rows:1fr;gap:12px; }
 .zone-cell { box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;
-  min-width:0;min-height:106px;height:100%;border:2px solid #c2cedd;background:#f8fafd;
+  min-width:0;min-height:106px;height:100%;border:2px solid #b6c3d3;background:#f8fafd;
   border-radius:12px;padding:14px;box-shadow:0 2px 6px rgba(48,64,92,.045); }
 .zone-name { min-height:2.2em;font-size:.84rem;font-weight:750;line-height:1.35;
   text-transform:capitalize;overflow-wrap:anywhere; }
@@ -123,15 +123,15 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
 .severity-critical,.severity-high { color:var(--sd-red); }
 .severity-medium { color:var(--sd-amber); }
 .severity-low { color:var(--sd-green); }
-.alert-card { padding:15px;border:1.5px solid var(--sd-border);border-radius:12px;
+.alert-card { padding:15px;border:2px solid var(--sd-border);border-radius:12px;
   background:var(--sd-panel);margin:9px 0;box-shadow:0 2px 8px rgba(48,64,92,.035); }
 .alert-card.open { border-left:3px solid #d9b477; }
 .alert-card.acknowledged { border-left:3px solid #82b8b2; }
 .alert-card.resolved { border-left:3px solid #8dbc9b;opacity:.88; }
 .empty-state { text-align:center;padding:32px 16px;color:var(--sd-muted);
-  border:1px dashed var(--sd-border);border-radius:13px; }
+  border:2px dashed var(--sd-border);border-radius:13px; }
 .empty-icon { font-size:1.7rem;margin-bottom:8px; }
-.replay-box { padding:24px;border:1px solid var(--sd-border);border-radius:16px;
+.replay-box { padding:24px;border:2px solid var(--sd-border);border-radius:16px;
   background:radial-gradient(ellipse at 70% 0%,#edf7f5,transparent 58%),var(--sd-panel); }
 .replay-time { font:500 2.2rem 'Cascadia Code',Consolas,monospace;letter-spacing:-.06em; }
 .replay-track { height:6px;border-radius:999px;background:var(--sd-panel-2);margin:17px 0 8px; }
@@ -140,25 +140,69 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
   background:#fff;color:#344258;font-weight:650;min-height:2.55rem; }
 .stButton > button:hover, .stDownloadButton > button:hover { border-color:#a9c9c4;color:#286e70; }
 .stButton > button[kind="primary"] { background:#75b9b0;border-color:#75b9b0;color:#173c3d; }
-div[data-testid="stTextInput"] input, div[data-testid="stSelectbox"] [data-baseweb="select"],
-div[data-testid="stDateInput"] input, div[data-testid="stTimeInput"] input {
-  border-radius:9px;background:#fff;border-color:#dce3ed;color:var(--sd-text); }
+div[data-testid="stTextInput"] input,
+div[data-testid="stDateInput"] input,
+div[data-testid="stTimeInput"] input,
+div[data-testid="stDateInput"] [role="spinbutton"],
+div[data-testid="stTimeInput"] [role="spinbutton"] {
+  box-sizing:border-box;border:2px solid #aebdce!important;border-radius:9px!important;
+  background:#fff!important;color:#26354a!important;
+  -webkit-text-fill-color:#26354a!important;opacity:1!important; }
+div[data-testid="stSelectbox"] [role="group"] {
+  box-sizing:border-box;border:2px solid #aebdce!important;border-radius:9px!important;
+  background:#fff!important;color:#26354a!important;min-height:42px; }
+div[data-testid="stSelectbox"] [role="combobox"] {
+  color:#26354a!important;-webkit-text-fill-color:#26354a!important;
+  background:transparent!important; }
+div[data-testid="stSelectbox"] button {
+  color:#59687d!important;background:transparent!important; }
+div[data-testid="stSelectbox"] button svg,
+div[data-testid="stSelectbox"] button svg path {
+  color:#59687d!important;stroke:#59687d!important; }
+div[data-testid="stDateInput"] [role="group"],
+div[data-testid="stTimeInput"] [role="group"] {
+  border:2px solid #aebdce!important;border-radius:9px!important;background:#fff!important;
+  color:#26354a!important; }
+div[data-testid="stDateInput"] [role="group"] input,
+div[data-testid="stTimeInput"] [role="group"] input {
+  border:0!important;background:transparent!important;color:#26354a!important;
+  -webkit-text-fill-color:#26354a!important; }
+div[data-testid="stTimeInput"] [role="spinbutton"] {
+  border:0!important;background:transparent!important;color:#26354a!important;
+  -webkit-text-fill-color:#26354a!important; }
+div[data-testid="stSelectbox"] [role="listbox"],
+div[data-testid="stSelectbox"] [role="option"] {
+  background:#fff!important;color:#26354a!important; }
+div[data-testid="stSelectbox"] [role="option"]:hover {
+  background:#e8f4f2!important; }
+div[data-baseweb="popover"], div[data-baseweb="menu"] {
+  background:#fff!important;color:#26354a!important; }
+div[data-baseweb="popover"] [role="option"], div[data-baseweb="menu"] [role="option"] {
+  color:#26354a!important; }
+div[data-baseweb="popover"] [role="option"]:hover,
+div[data-baseweb="menu"] [role="option"]:hover { background:#e8f4f2!important; }
 div[data-testid="stForm"] label,
 div[data-testid="stForm"] label p,
 div[data-testid="stForm"] [data-testid="stWidgetLabel"] p {
-  color:#344258!important;font-weight:600; }
+  color:#26354a!important;font-weight:650; }
 div[data-testid="stForm"] input:not([type="hidden"]) {
-  color:#273449!important;-webkit-text-fill-color:#273449; }
+  color:#26354a!important;-webkit-text-fill-color:#26354a; }
 div[data-testid="stForm"] input[type="text"]::placeholder {
-  color:#6b788d!important;-webkit-text-fill-color:#6b788d;opacity:1; }
+  color:#59687d!important;-webkit-text-fill-color:#59687d;opacity:1; }
 div[data-testid="stForm"] [role="combobox"],
-div[data-testid="stForm"] [role="spinbutton"] { color:#273449!important; }
-div[data-testid="stForm"] [data-baseweb="select"] * { color:#273449!important; }
+div[data-testid="stForm"] [role="spinbutton"] { color:#26354a!important; }
+div[data-testid="stForm"] [data-baseweb="select"] * { color:#26354a!important; }
+div[data-testid="stCaptionContainer"] p { color:#59687d!important; }
+div[data-testid="stMarkdownContainer"] h1,
+div[data-testid="stMarkdownContainer"] h2,
+div[data-testid="stMarkdownContainer"] h3,
+div[data-testid="stMarkdownContainer"] h4,
+div[data-testid="stMarkdownContainer"] strong { color:#26354a; }
 div[data-testid="stExpander"] { border-color:var(--sd-border);border-radius:10px;background:#fff; }
 div[data-testid="stAlert"] { border-radius:11px; }
-div[data-testid="stVerticalBlockBorderWrapper"] {
-  border:2px solid #c3cfde!important;border-radius:14px!important;
-  background:var(--sd-panel);box-shadow:0 2px 9px rgba(48,64,92,.035);
+div[class*="st-key-card-"] {
+  border:2px solid #b6c3d3!important;border-radius:14px!important;
+  background:#fff!important;box-shadow:0 2px 9px rgba(48,64,92,.06);padding:14px!important;
 }
 [data-testid="column"] { min-width:0; }
 [data-testid="stHorizontalBlock"] { align-items:stretch;gap:1rem; }
@@ -223,13 +267,15 @@ def _metric_card(label: str, value, detail: str, icon: str) -> None:
 
 
 def _event_card(frame: dict, has_alert: bool = False) -> None:
-    with st.container(border=True):
-        frame_id, timestamp, location, alert = st.columns([1, 1.4, 1.5, 0.65])
-        frame_id.write(frame["frame_id"])
-        timestamp.caption(_time_label(frame["timestamp"]))
-        location.caption(frame["drone_location"])
+    with st.container(border=True, key=f"card-event-{frame['frame_id']}"):
+        metadata = (
+            f"**{_safe(frame['frame_id'])}** · "
+            f"{_safe(_time_label(frame['timestamp']))} · "
+            f"**{_safe(frame['drone_location'])}**"
+        )
         if has_alert:
-            alert.markdown(":red[**ALERT**]")
+            metadata += " · :red[**ALERT**]"
+        st.markdown(metadata)
         st.write(frame["description"])
 
 
@@ -384,7 +430,7 @@ if page == "Overview":
 
     left, right = st.columns([1.55, 1], gap="medium")
     with left:
-        with st.container(border=True):
+        with st.container(border=True, key="card-recent-activity"):
             st.markdown(
                 '<div class="panel-head"><div class="panel-title">Recent activity</div>'
                 '<div class="panel-hint">LATEST SIMULATED OBSERVATIONS</div></div>',
@@ -394,7 +440,7 @@ if page == "Overview":
                 _event_card(frame, frame["frame_id"] in alert_frame_ids)
     with right:
         latest = all_frames[-1] if all_frames else None
-        with st.container(border=True):
+        with st.container(border=True, key="card-latest-telemetry"):
             st.markdown(
                 '<div class="panel-head"><div class="panel-title">Latest telemetry</div>'
                 '<div class="panel-hint">DEMO FLIGHT DATA</div></div>',
@@ -415,7 +461,7 @@ if page == "Overview":
             else:
                 st.caption("No telemetry is available.")
 
-    with st.container(border=True):
+    with st.container(border=True, key="card-monitored-zones"):
         st.markdown(
             '<div class="panel-head"><div class="panel-title">Monitored zones</div>'
             '<div class="panel-hint">RULE CONFIGURATION</div></div>',
@@ -718,8 +764,8 @@ elif page == "AI analyst":
             st.session_state.analyst_context.add(question, answer)
         except ValueError as exc:
             st.error(str(exc))
-    for turn in reversed(st.session_state.analyst_context.recent()):
-        with st.container(border=True):
+    for turn_index, turn in enumerate(reversed(st.session_state.analyst_context.recent())):
+        with st.container(border=True, key=f"card-analyst-turn-{turn_index}"):
             st.markdown(f"**You asked:** {_safe(turn['question'])}")
             st.markdown(turn["answer"])
     if st.session_state.analyst_context.recent():
@@ -731,7 +777,7 @@ else:
     _page_header("System configuration", "Review the prototype's local data and active demonstration rules.")
     col1, col2 = st.columns(2)
     with col1:
-        with st.container(border=True):
+        with st.container(border=True, key="card-property-source"):
             st.markdown("#### Property and data source")
             st.markdown(
                 '<div class="telemetry-grid">'
@@ -742,7 +788,7 @@ else:
                 + "</div>",
                 unsafe_allow_html=True,
             )
-        with st.container(border=True):
+        with st.container(border=True, key="card-runtime-boundaries"):
             st.markdown("#### Runtime boundaries")
             st.markdown(
                 '<div class="event-copy">No live drone connection · No raw video ingestion · '
@@ -750,7 +796,7 @@ else:
                 unsafe_allow_html=True,
             )
     with col2:
-        with st.container(border=True):
+        with st.container(border=True, key="card-alert-rule-thresholds"):
             st.markdown("#### Alert rule thresholds")
             rules = [
                 ("Loitering", f"{config.LOITER_MIN_OBSERVATIONS}+ observations over "
