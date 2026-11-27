@@ -29,7 +29,7 @@ _STYLE = """
 <style>
 :root {
   --sd-bg: #f4f6fb; --sd-panel: #ffffff; --sd-panel-2: #f7f8fc;
-  --sd-border: #e2e7f0; --sd-text: #273449; --sd-muted: #748198;
+  --sd-border: #d3dce8; --sd-text: #273449; --sd-muted: #748198;
   --sd-teal: #398f91; --sd-teal-dim: #e4f3f1;
   --sd-red: #bd6872; --sd-amber: #a97936; --sd-green: #4b8a6c;
 }
@@ -70,7 +70,7 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
 .status-icon { font-size:23px; }
 .status-title { font-size:.88rem;font-weight:800;letter-spacing:.045em; }
 .status-copy { color:var(--sd-muted);font-size:.84rem;margin-top:4px;line-height:1.5; }
-.metric-card { box-sizing:border-box;background:var(--sd-panel);border:1px solid var(--sd-border);
+.metric-card { box-sizing:border-box;background:var(--sd-panel);border:1.5px solid var(--sd-border);
   border-radius:14px;padding:17px 18px;min-height:126px;height:100%;
   box-shadow:0 2px 8px rgba(48,64,92,.035); }
 .metric-top { display:flex;justify-content:space-between;align-items:center;color:var(--sd-muted);
@@ -85,7 +85,7 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
   margin-bottom:13px; }
 .panel-title { font-weight:700;font-size:.96rem; }
 .panel-hint { color:var(--sd-muted);font-size:.75rem; }
-.event-row { padding:13px 14px;border:1px solid var(--sd-border);border-radius:11px;
+.event-row { padding:13px 14px;border:1.5px solid var(--sd-border);border-radius:11px;
   margin:8px 0;background:#fbfcfe; }
 .event-meta { display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:.76rem; }
 .mono { font-family:'Cascadia Code',Consolas,monospace; }
@@ -99,15 +99,20 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
 .pill.amber { color:var(--sd-amber);border-color:#efdfc7;background:#fbf4e9; }
 .pill.green { color:var(--sd-green);border-color:#d6e8dc;background:#edf6f0; }
 .telemetry-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
-.telemetry-cell { padding:12px;border:1px solid #edf0f5;border-radius:10px;background:var(--sd-panel-2);min-width:0; }
+.telemetry-cell { padding:12px;border:1.5px solid #e6ebf2;border-radius:10px;background:var(--sd-panel-2);min-width:0; }
 .telemetry-label { color:var(--sd-muted);font-size:.72rem; }
 .telemetry-value { font:500 .85rem 'Cascadia Code',Consolas,monospace;color:var(--sd-text);margin-top:5px;
   overflow-wrap:anywhere; }
-.zone-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px; }
-.zone-cell { border:1px solid var(--sd-border);background:#fafbfe;border-radius:11px;
-  padding:12px; }
-.zone-name { font-size:.8rem;font-weight:700;text-transform:capitalize; }
-.zone-state { color:var(--sd-muted);font-size:.7rem;margin-top:7px; }
+.zone-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:1fr;gap:12px; }
+.zone-cell { box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;
+  min-width:0;min-height:106px;height:100%;border:2px solid #c2cedd;background:#f8fafd;
+  border-radius:12px;padding:14px;box-shadow:0 2px 6px rgba(48,64,92,.045); }
+.zone-name { min-height:2.2em;font-size:.84rem;font-weight:750;line-height:1.35;
+  text-transform:capitalize;overflow-wrap:anywhere; }
+.zone-state { color:var(--sd-muted);font-size:.7rem;margin-top:12px; }
+.zone-state .pill { display:inline-flex;align-items:center;min-height:22px;
+  white-space:normal;line-height:1.3; }
 .severity-critical,.severity-high { color:var(--sd-red); }
 .severity-medium { color:var(--sd-amber); }
 .severity-low { color:var(--sd-green); }
@@ -134,7 +139,7 @@ div[data-testid="stDateInput"] input, div[data-testid="stTimeInput"] input {
 div[data-testid="stExpander"] { border-color:var(--sd-border);border-radius:10px;background:#fff; }
 div[data-testid="stAlert"] { border-radius:11px; }
 div[data-testid="stVerticalBlockBorderWrapper"] {
-  border-color:var(--sd-border)!important;border-radius:14px!important;
+  border:2px solid #cbd5e2!important;border-radius:14px!important;
   background:var(--sd-panel);box-shadow:0 2px 9px rgba(48,64,92,.035);
 }
 [data-testid="column"] { min-width:0; }
@@ -152,7 +157,7 @@ section[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p 
 hr { border-color:var(--sd-border); }
 @media (max-width: 850px) {
   .block-container { padding:1rem 1rem 2rem; }
-  .zone-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .zone-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }
   .topline { align-items:flex-start;flex-direction:column; }
   .sim-badge { white-space:normal; }
 }
@@ -383,25 +388,25 @@ if page == "Overview":
             else:
                 st.caption("No telemetry is available.")
 
-        with st.container(border=True):
-            st.markdown(
-                '<div class="panel-head"><div class="panel-title">Monitored zones</div>'
-                '<div class="panel-hint">RULE CONFIGURATION</div></div>',
-                unsafe_allow_html=True,
+    with st.container(border=True):
+        st.markdown(
+            '<div class="panel-head"><div class="panel-title">Monitored zones</div>'
+            '<div class="panel-hint">RULE CONFIGURATION</div></div>',
+            unsafe_allow_html=True,
+        )
+        zone_cards = []
+        for zone, details in config.ZONES.items():
+            restricted = details["restricted"]
+            state_text = "Restricted · after-hours rules" if restricted else "Monitored"
+            variant = "amber" if restricted else "teal"
+            zone_cards.append(
+                f'<div class="zone-cell"><div class="zone-name">{_safe(zone)}</div>'
+                f'<div class="zone-state">{_badge(state_text, variant)}</div></div>'
             )
-            zone_cards = []
-            for zone, details in config.ZONES.items():
-                restricted = details["restricted"]
-                state_text = "Restricted · after-hours rules" if restricted else "Monitored"
-                variant = "amber" if restricted else "teal"
-                zone_cards.append(
-                    f'<div class="zone-cell"><div class="zone-name">{_safe(zone)}</div>'
-                    f'<div class="zone-state">{_badge(state_text, variant)}</div></div>'
-                )
-            st.markdown(
-                f'<div class="zone-grid">{"".join(zone_cards)}</div>',
-                unsafe_allow_html=True,
-            )
+        st.markdown(
+            f'<div class="zone-grid">{"".join(zone_cards)}</div>',
+            unsafe_allow_html=True,
+        )
 
     st.markdown("#### Alerts needing review")
     open_alerts = database.get_alerts(status="open")
