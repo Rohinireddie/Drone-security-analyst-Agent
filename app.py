@@ -50,10 +50,13 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
   color:var(--sd-teal);font-size:20px; }
 .brand-name { font-size:1.08rem;font-weight:800;letter-spacing:-.03em;color:var(--sd-text); }
 .brand-sub { color:var(--sd-muted);font-size:.73rem;margin-top:1px; }
-.eyebrow { color:var(--sd-teal);text-transform:uppercase;letter-spacing:.13em;
-  font:500 .68rem 'DM Mono',monospace; }
-.topline { display:flex;justify-content:space-between;align-items:center;gap:12px;
+.eyebrow { color:#276d70;text-transform:uppercase;letter-spacing:.08em;
+  font:700 .7rem 'DM Mono',monospace; }
+.topline { display:flex;justify-content:space-between;align-items:center;gap:18px;
   border-bottom:1px solid var(--sd-border);padding:3px 0 20px;margin-bottom:22px; }
+.topline > div:first-child { flex:1 1 auto;min-width:0; }
+.topline .eyebrow { white-space:nowrap; }
+.topline .sim-badge { flex:0 0 auto; }
 .page-title { font-size:1.8rem;font-weight:800;letter-spacing:-.045em;line-height:1.12;color:#26344a; }
 .page-sub { color:var(--sd-muted);font-size:.88rem;margin-top:5px; }
 .sim-badge { border:1px solid #cce5e2;background:var(--sd-teal-dim);
@@ -251,7 +254,7 @@ def _telemetry_cell(label: str, value: str) -> str:
 def _page_header(title: str, subtitle: str) -> None:
     st.markdown(
         f"""<div class="topline">
-          <div><div class="eyebrow">PROPERTY OPERATIONS · SIMULATION MODE</div>
+          <div><div class="eyebrow">PROPERTY OPERATIONS</div>
           <div class="page-title">{_safe(title)}</div>
           <div class="page-sub">{_safe(subtitle)}</div></div>
           <div class="sim-badge">● &nbsp; SIMULATED FEED &nbsp;·&nbsp; {config.SIMULATION_DATE}</div>
