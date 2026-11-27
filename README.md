@@ -9,12 +9,14 @@ An offline prototype that turns deterministic, text-described drone frames into 
 - Seeded drone telemetry and frame-description generator, with JSON and CSV samples.
 - Transparent text-pattern analyzer for people, vehicles, colors, model names, and activities.
 - SQLite persistence with timestamp, object type, subtype, label, and alert indexes.
-- Search by object and location, plus CSV frame export.
-- Deterministic loitering, repeat-truck, and after-hours restricted-zone alerts.
+- Search by caption text, object, location, and timestamp, plus CSV frame export.
+- Deterministic loitering, repeat-truck, and consolidated after-hours restricted-zone alerts.
+- Alert triage workflow with persisted open, acknowledged, and resolved states.
 - Local analyst queries and bounded conversation context; no LLM key or network request is required.
 - Optional LangChain tools and a Runnable wrapper for the same local-only analyst.
 - Optional local BLIP image captioning adapter and timestamped image-frame manifest interface; no model is downloaded automatically.
-- Streamlit overview, frame search, and analyst pages.
+- Responsive Streamlit operations console with overview, frame-by-frame replay, frame explorer,
+  event search, alert centre, local analyst, and system configuration pages.
 
 ## Quick start
 
@@ -29,7 +31,7 @@ python -m pytest -q
 streamlit run app.py
 ```
 
-The demo writes `data/sample_frames.json`, `data/sample_telemetry.csv`, and `data/security.db`. These generated files are intentionally ignored by Git. The Streamlit UI initializes the same simulated records in its local database.
+The demo writes `data/sample_frames.json`, `data/sample_telemetry.csv`, and `data/security.db`. These generated files are intentionally ignored by Git. The Streamlit UI initializes the same simulated records in its local database. Open `http://localhost:8501` after starting Streamlit.
 
 ### Optional LangChain integration
 

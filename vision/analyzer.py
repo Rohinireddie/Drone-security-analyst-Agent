@@ -8,6 +8,7 @@ _VEHICLES = {
     "truck": ("truck", "pickup", "f150", "f-150"),
     "van": ("van",),
     "car": ("car", "sedan", "hatchback"),
+    "vehicle": ("vehicle",),
 }
 _COLORS = ("blue", "black", "white", "red", "silver", "gray", "grey")
 

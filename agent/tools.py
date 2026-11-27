@@ -3,12 +3,13 @@ from indexing.index import FrameIndex
 
 
 def search_frames(index: FrameIndex, object_name: str = "", location: str = "",
-                  since: str = "", until: str = "") -> list[dict]:
+                  since: str = "", until: str = "", text: str = "") -> list[dict]:
     return index.search(
         object_name=object_name or None,
         location=location or None,
         since=since or None,
         until=until or None,
+        text=text or None,
     )
 
 
@@ -34,9 +35,9 @@ def build_langchain_tools(index: FrameIndex):
 
     @tool
     def search_security_frames(object_name: str = "", location: str = "",
-                               since: str = "", until: str = "") -> list[dict]:
+                               since: str = "", until: str = "", text: str = "") -> list[dict]:
         """Search simulated drone frames by object, location, and ISO timestamp bounds."""
-        return search_frames(index, object_name, location, since, until)
+        return search_frames(index, object_name, location, since, until, text)
 
     @tool
     def get_security_alerts(severity: str = "") -> list[dict]:

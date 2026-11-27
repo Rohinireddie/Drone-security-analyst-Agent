@@ -1,6 +1,7 @@
 import importlib.util
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from agent.analyst import LocalAnalyst
@@ -65,6 +66,16 @@ class PrototypeTests(unittest.TestCase):
         self.assertIn("Loitering", categories)
         self.assertIn("Repeat vehicle", categories)
         self.assertIn("After-hours restricted zone", categories)
+        restricted = [
+            alert for alert in self.alerts
+            if alert["category"] == "After-hours restricted zone"
+        ]
+        self.assertEqual(len(restricted), 3)
+        main_gate_people = [
+            alert for alert in restricted
+            if alert["location"] == "main gate" and "Person" in alert["message"]
+        ]
+        self.assertEqual(len(main_gate_people), 2)
 
     def test_loitering_alert_uses_the_contiguous_incident_window(self):
         alert = next(alert for alert in self.alerts if alert["category"] == "Loitering")
@@ -81,11 +92,51 @@ class PrototypeTests(unittest.TestCase):
         )
         self.assertEqual(len(noon), 1)
         self.assertIn("Blue Ford F150", noon[0]["description"])
+        self.assertEqual(
+            len(FrameIndex(self.database).search(text="Ford F150")),
+            2,
+        )
 
     def test_pipeline_reprocessing_is_idempotent(self):
         before = self.database.counts()
         self.pipeline.process(self.frames)
         self.assertEqual(self.database.counts(), before)
+
+    def test_alert_sync_removes_obsolete_rules_but_keeps_current_status(self):
+        kept = self.alerts[0]
+        stale = self.alerts[1]
+        self.database.set_alert_status(kept["alert_key"], "acknowledged")
+        self.database.set_alert_status(stale["alert_key"], "resolved")
+        self.database.store_alerts([kept])
+        remaining = self.database.get_alerts()
+        self.assertEqual([alert["alert_key"] for alert in remaining], [kept["alert_key"]])
+        self.assertEqual(remaining[0]["status"], "acknowledged")
+
+    def test_alert_workflow_status_persists_and_can_reopen(self):
+        alert = self.database.get_alerts()[0]
+        self.database.set_alert_status(alert["alert_key"], "acknowledged")
+        self.assertEqual(
+            self.database.get_alerts(status="acknowledged")[0]["alert_key"],
+            alert["alert_key"],
+        )
+        self.pipeline.process(self.frames)
+        persisted = next(
+            item for item in self.database.get_alerts()
+            if item["alert_key"] == alert["alert_key"]
+        )
+        self.assertEqual(persisted["status"], "acknowledged")
+        self.database.set_alert_status(alert["alert_key"], "resolved")
+        self.database.set_alert_status(alert["alert_key"], "open")
+        reopened = next(
+            item for item in self.database.get_alerts()
+            if item["alert_key"] == alert["alert_key"]
+        )
+        self.assertEqual(reopened["status"], "open")
+
+    def test_shared_database_serializes_cross_thread_access(self):
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            results = list(pool.map(lambda _value: self.database.counts()["frames"], range(20)))
+        self.assertEqual(results, [len(self.frames)] * 20)
 
     def test_local_analyst_answers_object_and_alert_queries(self):
         analyst = LocalAnalyst(FrameIndex(self.database))
@@ -159,7 +210,7 @@ class PrototypeTests(unittest.TestCase):
     def test_agent_tools_query_local_index(self):
         index = FrameIndex(self.database)
         self.assertEqual(len(search_frames(index, object_name="truck")), 2)
-        self.assertEqual(len(list_alerts(index, severity="high")), 6)
+        self.assertEqual(len(list_alerts(index, severity="high")), 4)
         tools = build_langchain_tools(index)
         result = tools[0].invoke({"object_name": "truck"})
         self.assertEqual(len(result), 2)

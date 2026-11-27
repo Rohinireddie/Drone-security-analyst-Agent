@@ -8,7 +8,7 @@ python scripts\demo.py
 python scripts\load_test.py
 ```
 
-`tests/test_prototype.py` checks deterministic generation, input validation, text extraction, SQLite indexing, object/location/time filters, loitering/repeat/restricted-zone alerts, idempotent reprocessing, local analyst answers, bounded context, simulated JSON/CSV loading and export, manifest/frame iteration, and optional LangChain tools/Runnable. `tests/test_ui_smoke.py` executes the Streamlit dashboard and checks for script exceptions.
+`tests/test_prototype.py` checks deterministic generation, input validation, text extraction, SQLite indexing, object/location/text/time filters, loitering/repeat/restricted-zone alert grouping, idempotent reprocessing, persistent alert triage, serialized cross-thread SQLite access, local analyst answers, bounded context, simulated JSON/CSV loading and export, manifest/frame iteration, and optional LangChain tools/Runnable. `tests/test_ui_smoke.py` executes all seven Streamlit pages and checks for script exceptions.
 
 The optional BLIP adapter is intentionally not downloaded or exercised by the default test suite. Its constructor requires a local model directory and uses `local_files_only=True`.
 

@@ -46,9 +46,10 @@ Rule engine ----------> SQLite alerts -------> Streamlit / local analyst
 
 - **Loitering:** at least three person observations described as standing/pacing/remaining in the main gate zone, in one contiguous cluster with no gap over 20 minutes, spanning at least 10 minutes.
 - **Repeat truck:** at least two truck observations on the same simulated date. Matching is based on the normalized text label, not a visual identity match.
-- **After-hours restricted zone:** any person or vehicle detection in a configured restricted zone at or after 22:00 and before 05:00.
+- **After-hours restricted zone:** person or vehicle detections in a configured restricted zone at or after 22:00 and before 05:00 are grouped into one incident when observations are within the configured gap.
+- Alert triage status (open, acknowledged, resolved) is stored separately so re-running deterministic rules does not reset operator workflow state.
 
-These are deterministic examples. They can produce false positives and are not security recommendations.
+These are deterministic examples. They can produce false positives and are not security recommendations. The dashboard is a local monitoring/replay/search prototype; its telemetry and timeline are synthetic rather than a live stream.
 
 ## Storage and privacy
 

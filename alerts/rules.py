@@ -39,7 +39,7 @@ def evaluate_alerts(frames: Iterable[Dict], detections: Iterable[Dict]) -> List[
                 moment = datetime.fromisoformat(item[0]["timestamp"])
                 if not clusters or (moment - datetime.fromisoformat(
                     clusters[-1][-1][0]["timestamp"]
-                )).total_seconds() > 20 * 60:
+                )).total_seconds() > config.LOITER_MAX_GAP_MINUTES * 60:
                     clusters.append([item])
                 else:
                     clusters[-1].append(item)
@@ -49,7 +49,10 @@ def evaluate_alerts(frames: Iterable[Dict], detections: Iterable[Dict]) -> List[
                     datetime.fromisoformat(latest["timestamp"])
                     - datetime.fromisoformat(first["timestamp"])
                 ).total_seconds()
-                if len(cluster) >= 3 and duration >= 10 * 60:
+                if (
+                    len(cluster) >= config.LOITER_MIN_OBSERVATIONS
+                    and duration >= config.LOITER_MINUTES * 60
+                ):
                     key = f"loitering:{zone}:{first['timestamp'][:10]}:{first['frame_id']}"
                     alerts[key] = _make_alert(
                         key, "high", "Loitering",
@@ -57,7 +60,7 @@ def evaluate_alerts(frames: Iterable[Dict], detections: Iterable[Dict]) -> List[
                         first, latest,
                     )
         if object_type == "vehicle" and subtype == "truck":
-            if len(observations) >= 2:
+            if len(observations) >= config.REPEAT_VEHICLE_MIN_OBSERVATIONS:
                 zones = sorted({item[0]["drone_location"] for item in observations})
                 location = zones[0] if len(zones) == 1 else "multiple locations"
                 key = f"repeat-vehicle:{subtype}:{first_frame['timestamp'][:10]}"
@@ -66,17 +69,37 @@ def evaluate_alerts(frames: Iterable[Dict], detections: Iterable[Dict]) -> List[
                     f"Truck observed {len(observations)} times at {location}.",
                     first_frame, latest_frame,
                 )
-        for frame, _detection in observations:
+        night_by_zone = defaultdict(list)
+        for frame, detection in observations:
             zone = frame["drone_location"]
             if not config.ZONES.get(zone, {}).get("restricted"):
                 continue
             hour = datetime.fromisoformat(frame["timestamp"]).hour
-            if hour >= 22 or hour < 5:
-                key = f"restricted:{zone}:{frame['frame_id']}"
+            if hour >= config.RESTRICTED_START_HOUR or hour < config.RESTRICTED_END_HOUR:
+                night_by_zone[zone].append((frame, detection))
+        for zone, night_observations in night_by_zone.items():
+            night_observations.sort(key=lambda pair: pair[0]["timestamp"])
+            clusters = []
+            for item in night_observations:
+                moment = datetime.fromisoformat(item[0]["timestamp"])
+                if not clusters or (moment - datetime.fromisoformat(
+                    clusters[-1][-1][0]["timestamp"]
+                )).total_seconds() > config.ALERT_INCIDENT_GAP_MINUTES * 60:
+                    clusters.append([item])
+                else:
+                    clusters[-1].append(item)
+            for cluster in clusters:
+                first, latest = cluster[0][0], cluster[-1][0]
+                span_minutes = int(
+                    (datetime.fromisoformat(latest["timestamp"])
+                     - datetime.fromisoformat(first["timestamp"])).total_seconds() // 60
+                )
+                key = f"restricted:{object_type}:{zone}:{first['timestamp'][:10]}:{first['frame_id']}"
                 alerts[key] = _make_alert(
                     key, "high", "After-hours restricted zone",
-                    f"{object_type.title()} detected in restricted zone {zone} after hours.",
-                    frame, frame,
+                    f"{object_type.title()} detected in restricted zone {zone} across "
+                    f"{len(cluster)} frame(s) over {span_minutes} minute(s).",
+                    first, latest,
                 )
     return list(alerts.values())
 
